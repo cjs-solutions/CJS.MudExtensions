@@ -32,13 +32,27 @@ builder.Services.AddMudServices();
 
 ### `MudIsland`
 
-Wrapper around `MudPaper` with an opt-in fill/scroll layout model.
+Wrapper around `MudPaper` with an opt-in fill/scroll layout model, plus optional fixed `Header` and `Footer` regions.
 
 ```razor
 <MudIsland Layout="FillAndScroll" Padding="16px" Elevation="3">
     ...
 </MudIsland>
+
+<MudIsland Layout="FillAndScroll">
+    <Header>
+        <MudText Typo="Typo.h6">Title</MudText>
+    </Header>
+    <ChildContent>
+        ...scrolling body...
+    </ChildContent>
+    <Footer>
+        <MudButton>Save</MudButton>
+    </Footer>
+</MudIsland>
 ```
+
+The header and footer stay in place; only the body scrolls. Unmatched attributes (e.g. `id`, `data-*`) are passed through to the rendered element.
 
 `Layout` values:
 - `FillAndScroll` (default)

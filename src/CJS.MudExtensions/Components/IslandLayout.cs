@@ -3,12 +3,12 @@ namespace CJS.MudExtensions.Components;
 public enum IslandLayout
 {
     /// <summary>
-    /// Size to content (default). The page is responsible for scrolling.
+    /// Size to content. The page is responsible for scrolling.
     /// </summary>
     Content = 0,
 
     /// <summary>
-    /// Fill available space and allow internal scrolling.
+    /// Fill available space and scroll the body region internally (default).
     /// </summary>
     FillAndScroll = 1,
 

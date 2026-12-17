@@ -6,13 +6,28 @@
 .mud-cjs-island-fill {
     flex: 1 1 auto;
     min-height: 0;
+    overflow: hidden; /* The body region scrolls, not the island itself. */
 }
 
-.mud-cjs-island-scroll {
+/* Header and footer keep their natural height and stay fixed. */
+.mud-cjs-island-header,
+.mud-cjs-island-footer {
+    flex: 0 0 auto;
+}
+
+/* The body takes the remaining space; as a flex column it lets a grid placed in it fill it. */
+.mud-cjs-island-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.mud-cjs-island-scroll > .mud-cjs-island-body {
     overflow: auto;
 }
 
-.mud-cjs-island-no-scroll {
+.mud-cjs-island-no-scroll > .mud-cjs-island-body {
     overflow: hidden;
 }
 

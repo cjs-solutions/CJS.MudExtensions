@@ -1,28 +1,57 @@
 @namespace CJS.MudExtensions.Components
+@using MudBlazor.Utilities
+@inherits MudComponentBase
 
-<MudPaper Class="@Classname" Style="@Stylename" Elevation="@Elevation" Outlined="@Outlined" Square="@Square">
-    @ChildContent
+<MudPaper Class="@Classname" Style="@Stylename" Elevation="@Elevation" Outlined="@Outlined" Square="@Square"
+          UserAttributes="@UserAttributes">
+    @if (Header is not null)
+    {
+        <div class="mud-cjs-island-header">
+            @Header
+        </div>
+    }
+
+    <div class="mud-cjs-island-body">
+        @ChildContent
+    </div>
+
+    @if (Footer is not null)
+    {
+        <div class="mud-cjs-island-footer">
+            @Footer
+        </div>
+    }
 </MudPaper>
 
 @code {
+    /// <summary>
+    /// Optional fixed header. Stays visible while the body scrolls.
+    /// </summary>
+    [Parameter] public RenderFragment? Header { get; set; }
+
+    /// <summary>
+    /// Main content. With <see cref="IslandLayout.FillAndScroll"/> only this region scrolls.
+    /// </summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Optional fixed footer. Stays visible while the body scrolls.
+    /// </summary>
+    [Parameter] public RenderFragment? Footer { get; set; }
 
     // MudBlazor Elevation=1 is very subtle; default to a clearer "card" look.
     [Parameter] public int Elevation { get; set; } = 3;
     [Parameter] public bool Outlined { get; set; }
     [Parameter] public bool Square { get; set; }
 
-    [Parameter] public string Class { get; set; } = string.Empty;
-    [Parameter] public string Style { get; set; } = string.Empty;
-
     [Parameter] public IslandLayout Layout { get; set; } = IslandLayout.FillAndScroll;
 
     [Parameter] public string? Padding { get; set; }
 
-    private string Classname
-        => string.IsNullOrWhiteSpace(Class)
-            ? $"mud-cjs-island {LayoutClass}".Trim()
-            : $"mud-cjs-island {LayoutClass} {Class}".Trim();
+    private string Classname => new CssBuilder("mud-cjs-island")
+        .AddClass(LayoutClass)
+        .AddClass(Class)
+        .Build();
 
     private string LayoutClass => Layout switch
     {
@@ -31,20 +60,8 @@
         _ => string.Empty,
     };
 
-    private string Stylename
-    {
-        get
-        {
-            var sb = new System.Text.StringBuilder();
-
-            if (!string.IsNullOrWhiteSpace(Padding))
-                sb.Append($"padding:{Padding};");
-
-            if (!string.IsNullOrWhiteSpace(Style))
-                sb.Append(Style);
-
-            return sb.ToString();
-        }
-    }
-
+    private string Stylename => new StyleBuilder()
+        .AddStyle("padding", Padding, !string.IsNullOrWhiteSpace(Padding))
+        .AddStyle(Style)
+        .Build();
 }
