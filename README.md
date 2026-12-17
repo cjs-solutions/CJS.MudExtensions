@@ -59,16 +59,51 @@ The header and footer stay in place; only the body scrolls. Unmatched attributes
 - `FillNoScroll`
 - `Content`
 
-### `MudIslandDataGrid<T>`
+### Data grids in an island
 
-Always renders a `MudDataGrid` inside a `MudIsland`.
-
-Outer wrapper styling uses `Class`/`Style`. Inner grid styling uses `InnerClass`/`InnerStyle`.
+Place a `MudDataGrid` directly inside a `MudIsland`. The grid fills the island, only its rows scroll, and the toolbar and pager stay in place. The grid's own shadow is removed, since the island provides one. All `MudDataGrid` parameters, two-way bindings and `@ref` work as normal.
 
 ```razor
-<MudIslandDataGrid T="MyRow" Items="Rows" IslandLayout="FillAndScroll" Class="my-card">
-    <Columns>
-        <PropertyColumn T="MyRow" TProperty="string" Property="x => x.Name" />
-    </Columns>
+<MudIsland Layout="IslandLayout.FillAndScroll">
+    <MudDataGrid T="MyRow" Items="Rows" Dense FixedHeader FixedFooter Class="mud-cjs-datagrid-compact">
+        <ToolBarContent>...</ToolBarContent>
+        <Columns>
+            <PropertyColumn Property="x => x.Name" />
+        </Columns>
+        <PagerContent>
+            <MudDataGridPager T="MyRow" />
+        </PagerContent>
+    </MudDataGrid>
+</MudIsland>
+```
+
+The grid must be the direct child of the island body (not wrapped in another element).
+
+Optional CSS classes:
+- `mud-cjs-datagrid-compact` on the grid: single-line cells truncated with an ellipsis.
+- `mud-cjs-island-datagrid-actions-header` / `mud-cjs-island-datagrid-actions-cell` on an action column (`HeaderClass` / `CellClass`), together with `StickyRight`: a narrow column with a solid background so scrolled cells don't show through.
+
+### `MudIslandDataGrid<T>` (obsolete)
+
+Obsolete since 2.6.0 and will be removed in 3.0. It only exposes a few `MudDataGrid` parameters; use the pattern above instead.
+
+To migrate, replace
+
+```razor
+<MudIslandDataGrid T="MyRow" Items="Rows" IslandLayout="IslandLayout.FillAndScroll" Class="my-card">
+    <Columns>...</Columns>
 </MudIslandDataGrid>
 ```
+
+with
+
+```razor
+<MudIsland Layout="IslandLayout.FillAndScroll" Class="my-card">
+    <MudDataGrid T="MyRow" Items="Rows" Dense FixedHeader FixedFooter Class="mud-cjs-datagrid-compact"
+                 HeaderClass="mud-cjs-island-datagrid-no-wrap">
+        <Columns>...</Columns>
+    </MudDataGrid>
+</MudIsland>
+```
+
+`Dense`, `FixedHeader`, `FixedFooter` and the two classes reproduce the wrapper's defaults. Parameter mapping: `IslandLayout` becomes `Layout`; `Padding`, `Elevation`, `Outlined`, `Square`, `Class` and `Style` move to `MudIsland`; `InnerClass`/`InnerStyle` become the grid's `Class`/`Style`; `ReloadServerDataAsync()` becomes `ReloadServerData()` on a `@ref` to the grid.

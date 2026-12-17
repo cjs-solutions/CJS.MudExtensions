@@ -2,14 +2,18 @@
 @typeparam T
 
 @attribute [CascadingTypeParameter(nameof(T))]
+@attribute [Obsolete("Place a MudDataGrid inside a MudIsland instead (add Class=\"mud-cjs-datagrid-compact\" for the compact cell styling). MudIslandDataGrid will be removed in 3.0.")]
 
 <MudIsland Class="@Class" Style="@Style"
            Layout="@IslandLayout"
            Padding="@Padding"
            Elevation="@Elevation"
            Outlined="@Outlined"
-           Square="@Square">
+           Square="@Square"
+           UserAttributes="@UserAttributes">
 
+    @* ToolBarContent and PagerContent are passed as attributes, not child elements: MudDataGrid only
+       renders the toolbar and pager when they are non-null, and a wrapping element is never null. *@
     <MudDataGrid @ref="_dataGrid"
                  T="T"
                  Items="Items"
@@ -22,20 +26,10 @@
                  Style="@InnerStyle"
                  SelectOnRowClick="SelectOnRowClick"
                  RowClick="RowClick"
-                 Elevation="0">
-
-        <ToolBarContent>
-            @ToolBarContent
-        </ToolBarContent>
-
-        <Columns>
-            @Columns
-        </Columns>
-
-        <PagerContent>
-            @PagerContent
-        </PagerContent>
-     </MudDataGrid>
+                 ToolBarContent="@ToolBarContent"
+                 PagerContent="@PagerContent"
+                 Columns="@Columns"
+                 Elevation="0" />
 </MudIsland>
 
 @code {
@@ -65,6 +59,12 @@
     [Parameter] public bool Outlined { get; set; }
     [Parameter] public bool Square { get; set; }
 
+    /// <summary>
+    /// Unmatched attributes (e.g. <c>id</c>, <c>data-*</c>), passed through to the island element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object?> UserAttributes { get; set; } = new();
+
     // Inner grid (MudDataGrid)
     [Parameter] public string InnerClass { get; set; } = string.Empty;
     [Parameter] public string InnerStyle { get; set; } = string.Empty;
@@ -72,8 +72,8 @@
 
     private string InnerClassname
         => string.IsNullOrWhiteSpace(InnerClass)
-            ? "mud-cjs-island-datagrid"
-            : $"{InnerClass} mud-cjs-island-datagrid";
+            ? "mud-cjs-island-datagrid mud-cjs-datagrid-compact"
+            : $"{InnerClass} mud-cjs-island-datagrid mud-cjs-datagrid-compact";
 
     public Task ReloadServerDataAsync()
     {

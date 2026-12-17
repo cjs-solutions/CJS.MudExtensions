@@ -2,46 +2,49 @@
 
 <PageTitle>DataGrid Demo</PageTitle>
 
-<MudIslandDataGrid T="DemoLead" Items="_items" IslandLayout="@(IslandLayout.FillAndScroll)">
-    <ToolBarContent>
-        <MudGrid Spacing="1" Class="pt-1 pb-1">
-            <MudItem xs="12">
-                <MudStack Row Spacing="2" AlignItems="AlignItems.Center" Justify="Justify.Center">
-                    <MudText Typo="Typo.h5">Leads</MudText>
-                    <MudSpacer/>
-                    <MudTextField T="string" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium"/>
-                </MudStack>
-            </MudItem>
-        </MudGrid>
-    </ToolBarContent>
+<MudIsland Layout="IslandLayout.FillAndScroll">
+    <MudDataGrid T="DemoLead" Items="_items" Dense FixedHeader FixedFooter Class="mud-cjs-datagrid-compact"
+                 HeaderClass="mud-cjs-island-datagrid-no-wrap">
+        <ToolBarContent>
+            <MudGrid Spacing="1" Class="pt-1 pb-1">
+                <MudItem xs="12">
+                    <MudStack Row Spacing="2" AlignItems="AlignItems.Center" Justify="Justify.Center">
+                        <MudText Typo="Typo.h5">Leads</MudText>
+                        <MudSpacer/>
+                        <MudTextField T="string" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium"/>
+                    </MudStack>
+                </MudItem>
+            </MudGrid>
+        </ToolBarContent>
 
-    <Columns>
-        <PropertyColumn Property="x => x.Name"/>
-        <PropertyColumn Property="x => x.County"/>
-        <PropertyColumn Property="x => x.Status"/>
-        <PropertyColumn Property="x => x.LastContactAt" Title="Last Contact At"/>
+        <Columns>
+            <PropertyColumn Property="x => x.Name"/>
+            <PropertyColumn Property="x => x.County"/>
+            <PropertyColumn Property="x => x.Status"/>
+            <PropertyColumn Property="x => x.LastContactAt" Title="Last Contact At"/>
 
-        <TemplateColumn Title="Actions" StickyRight CellClass="mud-cjs-island-datagrid-actions-cell" HeaderClass="mud-cjs-island-datagrid-actions-header">
-            <CellTemplate>
-                <MudStack Row Spacing="0">
-                    <MudTooltip Text="Edit">
-                        <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small"/>
-                    </MudTooltip>
-                    <MudTooltip Text="Archive">
-                        <MudIconButton Icon="@Icons.Material.Filled.Archive" Size="Size.Small"/>
-                    </MudTooltip>
-                    <MudTooltip Text="Delete">
-                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"/>
-                    </MudTooltip>
-                </MudStack>
-            </CellTemplate>
-        </TemplateColumn>
-    </Columns>
+            <TemplateColumn Title="Actions" StickyRight CellClass="mud-cjs-island-datagrid-actions-cell" HeaderClass="mud-cjs-island-datagrid-actions-header">
+                <CellTemplate>
+                    <MudStack Row Spacing="0">
+                        <MudTooltip Text="Edit">
+                            <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small"/>
+                        </MudTooltip>
+                        <MudTooltip Text="Archive">
+                            <MudIconButton Icon="@Icons.Material.Filled.Archive" Size="Size.Small"/>
+                        </MudTooltip>
+                        <MudTooltip Text="Delete">
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"/>
+                        </MudTooltip>
+                    </MudStack>
+                </CellTemplate>
+            </TemplateColumn>
+        </Columns>
 
-    <PagerContent>
-        <MudDataGridPager PageSizeOptions="[25, 50, 100]"/>
-    </PagerContent>
-</MudIslandDataGrid>
+        <PagerContent>
+            <MudDataGridPager PageSizeOptions="[25, 50, 100]"/>
+        </PagerContent>
+    </MudDataGrid>
+</MudIsland>
 
 @code {
 
