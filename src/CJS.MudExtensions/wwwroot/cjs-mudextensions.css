@@ -33,48 +33,38 @@
 
 /*
  * Data grids. A MudDataGrid placed directly in an island body fills it and scrolls its rows internally,
- * keeping the toolbar and pager in place. ".mud-cjs-island-datagrid" is the class the obsolete
- * MudIslandDataGrid adds; it is kept until 3.0.
+ * keeping the toolbar and pager in place.
  */
-.mud-cjs-island-body > .mud-data-grid,
-.mud-cjs-island-datagrid {
+.mud-cjs-island-body > .mud-data-grid {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    box-shadow: none; /* The island already provides the elevation. */
 }
 
-/* The island already provides the elevation; avoid a shadow inside a shadow. */
-.mud-cjs-island-body > .mud-data-grid {
-    box-shadow: none;
-}
-
-.mud-cjs-island-body > .mud-data-grid .mud-table,
-.mud-cjs-island-datagrid .mud-table {
+.mud-cjs-island-body > .mud-data-grid .mud-table {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
 }
 
-.mud-cjs-island-body > .mud-data-grid .mud-table-toolbar,
-.mud-cjs-island-datagrid .mud-table-toolbar {
+.mud-cjs-island-body > .mud-data-grid .mud-table-toolbar {
     flex-shrink: 0;
     flex-grow: 0;
     height: auto;
 }
 
-.mud-cjs-island-body > .mud-data-grid .mud-table-container,
-.mud-cjs-island-datagrid .mud-table-container {
+.mud-cjs-island-body > .mud-data-grid .mud-table-container {
     flex: 1 1 auto;
     min-height: 0;
     overflow-x: auto;
     overflow-y: auto;
 }
 
-.mud-cjs-island-body > .mud-data-grid .mud-table-pagination,
-.mud-cjs-island-datagrid .mud-table-pagination {
+.mud-cjs-island-body > .mud-data-grid .mud-table-pagination {
     flex: 0 0 auto;
     border-top: 1px solid var(--mud-palette-table-lines);
 }
@@ -85,22 +75,25 @@
     overflow: hidden;
 }
 
-/* Opt-in compact cells: tighter padding, single line, truncated with an ellipsis. */
-.mud-cjs-datagrid-compact .mud-table-cell {
+/*
+ * Opt-in compact cells: tighter padding, single line, truncated with an ellipsis.
+ * Qualified with .mud-table and .mud-table-row to outrank MudBlazor's dense cell padding.
+ */
+.mud-table.mud-cjs-datagrid-compact .mud-table-row .mud-table-cell {
     padding: 0.35rem 0.5rem;
+    padding-inline: 0.5rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.mud-cjs-datagrid-compact .mud-table-head .mud-table-cell {
+.mud-table.mud-cjs-datagrid-compact .mud-table-head .mud-table-row .mud-table-cell {
     padding-top: 0.3rem;
     padding-bottom: 0.3rem;
 }
 
 /* Action columns: use with StickyLeft/StickyRight so scrolled cells don't show through. */
-.mud-cjs-island-datagrid-actions-header,
-.mud-cjs-island-datagrid-actions-cell {
+.mud-cjs-island-datagrid-actions-header {
     background-color: var(--mud-palette-surface) !important;
     width: 1%;
     white-space: nowrap;

@@ -24,6 +24,9 @@ jobs:
       - name: Build
         run: dotnet build CJS.MudExtensions.sln -c Release --no-restore
 
+      - name: Test
+        run: dotnet test --solution CJS.MudExtensions.sln -c Release --no-build
+
       - name: Pack
         run: dotnet pack src/CJS.MudExtensions/CJS.MudExtensions.csproj -c Release --no-build -o ./artifacts
 

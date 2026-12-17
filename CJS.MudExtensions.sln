@@ -11,6 +11,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "demo", "demo", "{A39C23D2-F
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CJS.MudExtensions.Demo", "demo\CJS.MudExtensions.Demo\CJS.MudExtensions.Demo.csproj", "{896DB961-BB4B-4DE3-8943-7E109070A5B3}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CJS.MudExtensions.Tests", "tests\CJS.MudExtensions.Tests\CJS.MudExtensions.Tests.csproj", "{27548895-0773-4B43-803B-26B39A634CF5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +49,18 @@ Global
 		{896DB961-BB4B-4DE3-8943-7E109070A5B3}.Release|x64.Build.0 = Release|Any CPU
 		{896DB961-BB4B-4DE3-8943-7E109070A5B3}.Release|x86.ActiveCfg = Release|Any CPU
 		{896DB961-BB4B-4DE3-8943-7E109070A5B3}.Release|x86.Build.0 = Release|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Debug|x64.Build.0 = Debug|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Debug|x86.Build.0 = Debug|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Release|x64.ActiveCfg = Release|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Release|x64.Build.0 = Release|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Release|x86.ActiveCfg = Release|Any CPU
+		{27548895-0773-4B43-803B-26B39A634CF5}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -52,5 +68,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{58F51DAD-4BA2-40C6-84C2-FCEEA6909251} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{896DB961-BB4B-4DE3-8943-7E109070A5B3} = {A39C23D2-F2C0-258D-165A-CF1E7FEE6E7B}
+		{27548895-0773-4B43-803B-26B39A634CF5} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

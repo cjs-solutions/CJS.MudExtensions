@@ -6,18 +6,18 @@
           UserAttributes="@UserAttributes">
     @if (Header is not null)
     {
-        <div class="mud-cjs-island-header">
+        <div class="@HeaderClassname">
             @Header
         </div>
     }
 
-    <div class="mud-cjs-island-body">
+    <div class="@BodyClassname">
         @ChildContent
     </div>
 
     @if (Footer is not null)
     {
-        <div class="mud-cjs-island-footer">
+        <div class="@FooterClassname">
             @Footer
         </div>
     }
@@ -48,6 +48,21 @@
 
     [Parameter] public string? Padding { get; set; }
 
+    /// <summary>
+    /// Extra CSS classes for the header region.
+    /// </summary>
+    [Parameter] public string? HeaderClass { get; set; }
+
+    /// <summary>
+    /// Extra CSS classes for the body region.
+    /// </summary>
+    [Parameter] public string? BodyClass { get; set; }
+
+    /// <summary>
+    /// Extra CSS classes for the footer region.
+    /// </summary>
+    [Parameter] public string? FooterClass { get; set; }
+
     private string Classname => new CssBuilder("mud-cjs-island")
         .AddClass(LayoutClass)
         .AddClass(Class)
@@ -59,6 +74,10 @@
         IslandLayout.FillNoScroll => "mud-cjs-island-fill mud-cjs-island-no-scroll",
         _ => string.Empty,
     };
+
+    private string HeaderClassname => new CssBuilder("mud-cjs-island-header").AddClass(HeaderClass).Build();
+    private string BodyClassname => new CssBuilder("mud-cjs-island-body").AddClass(BodyClass).Build();
+    private string FooterClassname => new CssBuilder("mud-cjs-island-footer").AddClass(FooterClass).Build();
 
     private string Stylename => new StyleBuilder()
         .AddStyle("padding", Padding, !string.IsNullOrWhiteSpace(Padding))

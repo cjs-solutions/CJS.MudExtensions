@@ -9,14 +9,14 @@
         <PackageId>CJS.MudExtensions</PackageId>
         <Title>CJS.MudExtensions</Title>
         <Authors>CJS Solutions</Authors>
-        <Description>MudBlazor extension components: MudIsland and MudIslandDataGrid convenience wrappers with layout and scrolling helpers.</Description>
+        <Description>MudBlazor extension components: MudIsland, a card with fill-and-scroll layout, fixed header and footer regions, and data grid styling.</Description>
         <PackageTags>mudblazor;blazor;components</PackageTags>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <RepositoryType>git</RepositoryType>
         <RepositoryUrl>https://github.com/connorjamessmith/CJS.MudExtensions</RepositoryUrl>
         <PackageProjectUrl>https://github.com/connorjamessmith/CJS.MudExtensions</PackageProjectUrl>
-        <Version>2.6.0</Version>
+        <Version>3.0.0</Version>
     </PropertyGroup>
 
 

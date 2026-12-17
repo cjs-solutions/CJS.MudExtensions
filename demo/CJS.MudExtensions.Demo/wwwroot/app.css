@@ -21,3 +21,15 @@ body {
   display: flex;
   flex-direction: column;
 }
+
+/* Island demo: three equal columns filling the main area. */
+.island-demo-row {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.island-demo-column {
+  flex: 1 1 0;
+  min-width: 0;
+}
